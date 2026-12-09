@@ -99,7 +99,7 @@ scada-backend:
 		echo "ℹ️  SCADA backend session not running (nothing to stop)"
 	@tmux new-session -d -s scada-backend \
 		"cd ${BACKEND_PATH} && \
-		./gradlew bootrun --args='--missions.parallelized.configuration.path=${MISSIONS_CONFIG_PATH} \
+		./gradlew :factoryscada-minimal-app:bootRun --args='--missions.parallelized.configuration.path=${MISSIONS_CONFIG_PATH} \
 		--configuration.path=${BACKEND_CONFIG_PATH}'"
 	@echo "✔ SCADA backend started"
 	@echo "  → Logs: tmux attach -t scada-backend"

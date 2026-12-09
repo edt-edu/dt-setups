@@ -108,7 +108,7 @@ cd ../../../cps-fischertechnik/factoryscada/frontend
 npm run start
 ```
 
-- start backend (using REN_1S1V_1C1V_1H1M_01 both mission and plc configurations files)
+- start backend (using the REN_1S1V_1C1V_1H1M_01 plc configuration file and the default missions of the application)
 
 
 ```sh
@@ -117,7 +117,7 @@ cd ../../../cps-fischertechnik/factoryscada/backend
 
 
 ```sh
-./gradlew bootrun --args='--missions.parallelized.configuration.path=../../../dt-setups/REN_Setups/REN_1S1V_1C1V_1H1M_02/config/server/factoryscada/services/scada-backend/config/missions-parallelized-configuration.yml --configuration.path=../../../dt-setups/REN_Setups/REN_1S1V_1C1V_1H1M_02/config/server/factoryscada/services/scada-backend/config/configuration.yml'
+./gradlew :factoryscada-minimal-app:bootRun --args='--configuration.path=../../../dt-setups/REN_Setups/REN_1S1V_1C1V_1H1M_01/config/server/factoryscada/services/scada-backend/config/configuration.yml'
 ```
 
 #### useful commands:

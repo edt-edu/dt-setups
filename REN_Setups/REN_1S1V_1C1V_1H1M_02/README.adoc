@@ -93,8 +93,11 @@ ssh mbdo-admin@mbdo-server.local
 ```sh
 cd ~/mbdo/factoryscada
 sudo docker compose pull
-sudo docker compose up 
+sudo docker compose up
 ```
+
+NOTE: the `factory-scada-backend` Docker image used by `docker-compose.yaml` predates the split of the backend into
+`factoryscada-core` and applications; no image of `factoryscada-test-app` is published yet.
 
 #### start factory scada locally (ie. dev) 
 
@@ -110,13 +113,16 @@ npm run start
 
 - start backend (using REN_1S1V_1C1V_1H1M_02 both mission and plc configurations files)
 
+This setup can use the `ren_mission_01` missions generated from SysML, so it must run the
+https://github.com/edt-edu/cps-fischertechnik/blob/main/factoryscada/backend/factoryscada-test-app/README.md[factoryscada-test-app] application.
+
 ```sh
 cd ../../../cps-fischertechnik/factoryscada/backend
 ```
 
 
 ```sh
-./gradlew bootrun --args='--missions.parallelized.configuration.path=../../../dt-setups/REN_Setups/REN_1S1V_1C1V_1H1M_02/config/server/factoryscada/services/scada-backend/config/missions-parallelized-configuration.yml --configuration.path=../../../dt-setups/REN_Setups/REN_1S1V_1C1V_1H1M_02/config/server/factoryscada/services/scada-backend/config/configuration.yml --spring.profiles.active=prod --spring.config.additional-location=file:../../../dt-setups/REN_Setups/REN_1S1V_1C1V_1H1M_02/config/server/factoryscada/services/scada-backend/config/'
+./gradlew :factoryscada-test-app:bootRun --args='--missions.parallelized.configuration.path=../../../dt-setups/REN_Setups/REN_1S1V_1C1V_1H1M_02/config/server/factoryscada/services/scada-backend/config/missions-parallelized-configuration.yml --configuration.path=../../../dt-setups/REN_Setups/REN_1S1V_1C1V_1H1M_02/config/server/factoryscada/services/scada-backend/config/configuration.yml --spring.profiles.active=prod --spring.config.additional-location=file:../../../dt-setups/REN_Setups/REN_1S1V_1C1V_1H1M_02/config/server/factoryscada/services/scada-backend/config/'
 ```
 
 #### useful commands:
