@@ -24,8 +24,8 @@ This setup uses:
 
 Typical use: 
 
-* send individual commands to the machines ( https://git.rwth-aachen.de/mbdo/mbdo-impl/-/blob/master/REN_Setups/physical-impl/factoryscada/backend/src/main/resources/command-placeholder.yml?ref_type=heads[List of supported machine commands])
-* launch factory level scenarios (via the SCADA) such as ( https://git.rwth-aachen.de/mbdo/mbdo-impl/-/blob/master/REN_Setups/REN_1S1V_1C1V_1H1M_01/config/server/factoryscada/services/scada-backend/config/missions-configuration.yml?ref_type=heads[List of officially supported factory missions] )
+* send individual commands to the machines ( https://github.com/edt-edu/cps-fischertechnik/blob/main/factoryscada/backend/factoryscada-core/src/main/resources/command-placeholder.yml[List of supported machine commands])
+* launch factory level scenarios (via the SCADA) such as ( link:../config/server/factoryscada/services/scada-backend/config/missions-configuration.yml[List of officially supported factory missions] )
 **  an operator put tokens on the SLC, while another asks for `processed token` on the other end of teh process line.
 ** "infinite" loop scenario (ie. queried `processes tokens` are computed via a scenario/algorithm and  are automatically reintroduced on the beginning of the process line)
 
