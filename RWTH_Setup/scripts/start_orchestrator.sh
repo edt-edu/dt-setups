@@ -3,7 +3,7 @@ script_dir=$(dirname -- "$( readlink -f -- "$0"; )")
 
 # Function to run backend
 run_backend() {
-    cd /home/se-rechnerpool2/fischertechnik/mbdo-impl/factoryscada/backend && ./gradlew bootRun --args="--configuration.path=/home/se-rechnerpool2/fischertechnik/mbdo-impl/RWTH_Setup/scripts/factoryscada_rwth.yml" | sed "s/^/[backend] /"
+    cd /home/se-rechnerpool2/fischertechnik/mbdo-impl/factoryscada/backend && ./gradlew :factoryscada-test-app:bootRun --args="--configuration.path=/home/se-rechnerpool2/fischertechnik/mbdo-impl/RWTH_Setup/scripts/factoryscada_rwth.yml" | sed "s/^/[backend] /"
 }
 
 # Function to run frontend
