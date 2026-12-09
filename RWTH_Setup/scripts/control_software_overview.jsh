@@ -65,7 +65,7 @@ enum ProcessConfig {
     ISLAND_1_CONTROLLER("Island 1 Controller", new String[]{"./start_controller.sh", "1"}, SetupPaths.scriptsDirectory().getPath()),
     ISLAND_2_CONTROLLER("Island 2 Controller", new String[]{"./start_controller.sh", "2"}, SetupPaths.scriptsDirectory().getPath()),
     ISLAND_3_CONTROLLER("Island 3 Controller", new String[]{"./start_controller.sh", "3"}, SetupPaths.scriptsDirectory().getPath()),
-    FACTORY_SCADA_BACKEND("Factory Scada Backend", new String[]{"./gradlew", "bootRun", SetupPaths.backendArguments()}, new File(SetupPaths.cpsRepository(), "factoryscada/backend").getPath()),
+    FACTORY_SCADA_BACKEND("Factory Scada Backend", new String[]{"./gradlew", ":factoryscada-test-app:bootRun", SetupPaths.backendArguments()}, new File(SetupPaths.cpsRepository(), "factoryscada/backend").getPath()),
     FACTORY_SCADA_FRONTEND("Factory Scada Frontend", new String[]{"npm", "run", "start"}, new File(SetupPaths.cpsRepository(), "factoryscada/frontend").getPath());
 
     private final String processName;
